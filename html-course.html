@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Basics - LearnHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .course-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+        
+        .course-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .course-description {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .course-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+        
+        .lesson-nav button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .lesson-nav button:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+        }
+        
+        .lesson-nav button:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .lesson-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-title {
+            font-size: 2rem;
+            color: #4f46e5;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: #334155;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-block::before {
+            content: 'CODE';
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: #4f46e5;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .interactive-element {
+            background: #f0f9ff;
+            border-left: 4px solid #4f46e5;
+            padding: 1.5rem;
+            border-radius: 0 10px 10px 0;
+            margin: 1.5rem 0;
+        }
+        
+        .quiz-section {
+            background: #fffbeb;
+            border: 2px dashed #f59e0b;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+        }
+        
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: white;
+            border: 2px solid #fbbf24;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            background: #fef3c7;
+            border-color: #f59e0b;
+        }
+        
+        .quiz-option.correct {
+            background: #dcfce7;
+            border-color: #22c55e;
+        }
+        
+        .quiz-option.incorrect {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+        
+        .progress-tracker {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+            .lesson-indicator {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #64748b;
+        }
+        
+        .lesson-indicator.active {
+            background: #4f46e5;
+            color: white;
+        }
+        
+        .lesson-indicator.completed {
+            background: #10b981;
+            color: white;
+        }
+        
+        .lesson-connector {
+            width: 40px;
+            height: 4px;
+            background: #e2e8f0;
+        }
+        
+        .lesson-connector.active {
+            background: #4f46e5;
+        }
+        
+        @media (max-width: 768px) {
+            .course-container {
+                padding: 1rem;
+            }
+            
+            .course-title {
+                font-size: 2rem;
+            }
+            
+            .lesson-content {
+                padding: 1.5rem;
+            }
+            
+            .progress-tracker {
+                overflow-x: auto;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>LearnHub</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#courses">Courses</a></li>
+                <li><a href="#">Progress</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Course Header -->
+    <section class="course-header">
+        <div class="container">
+            <h1 class="course-title">HTML Basics</h1>
+            <p class="course-description">Learn the fundamental building blocks of web development with easy-to-understand explanations and interactive examples.</p>
+        </div>
+    </section>
+
+    <!-- Course Content -->
+    <div class="course-container">
+        <div class="progress-tracker">
+            <div class="lesson-indicator active">1</div>
+            <div class="lesson-connector"></div>
+            <div class="lesson-indicator">2</div>
+            <div class="lesson-connector"></div>
+            <div class="lesson-indicator">3</div>
+            <div class="lesson-connector"></div>
+            <div class="lesson-indicator">4</div>
+            <div class="lesson-connector"></div>
+            <div class="lesson-indicator">5</div>
+            <div class="lesson-connector"></div>
+            <div class="lesson-indicator">6</div>
+            <div class="lesson-connector"></div>
+            <div class="lesson-indicator">7</div>
+            <div class="lesson-connector"></div>
+            <div class="lesson-indicator">8</div>
+        </div>
+
+        <div class="lesson-nav">
+            <button id="prev-btn" disabled>Previous Lesson</button>
+            <span id="lesson-counter">Lesson 1 of 8</span>
+            <button id="next-btn">Next Lesson</button>
+        </div>
+
+        <div class="lesson-content">
+            <h2 class="lesson-title">What is HTML?</h2>
+            <p class="lesson-text">
+                HTML stands for HyperText Markup Language. It's the standard markup language used to create web pages. 
+                Think of HTML as the skeleton of a webpage - it provides the basic structure and content.
+            </p>
+            
+            <div class="interactive-element">
+                <h3>Think of HTML Like Building Blocks</h3>
+                <p>Just like you use LEGO blocks to build structures, HTML tags are like building blocks for web pages. 
+                Each tag has a specific purpose and helps organize content on the web.</p>
+            </div>
+            
+            <div class="code-block">
+&lt;!DOCTYPE html&gt;<br>
+&lt;html&gt;<br>
+&nbsp;&nbsp;&lt;head&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;My First Webpage&lt;/title&gt;<br>
+&nbsp;&nbsp;&lt;/head&gt;<br>
+&nbsp;&nbsp;&lt;body&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Hello, World!&lt;/h1&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;This is my first HTML page.&lt;/p&gt;<br>
+&nbsp;&nbsp;&lt;/body&gt;<br>
+&lt;/html&gt;
+            </div>
+            
+            <p class="lesson-text">
+                This is the most basic HTML template. Every webpage starts with this structure:
+            </p>
+            
+            <ul>
+                <li><strong>&lt;!DOCTYPE html&gt;</strong>: Declares the document type as HTML5</li>
+                <li><strong>&lt;html&gt;</strong>: Root element of the page</li>
+                <li><strong>&lt;head&gt;</strong>: Contains metadata about the page</li>
+                <li><strong>&lt;title&gt;</strong>: Sets the page title (shown in browser tab)</li>
+                <li><strong>&lt;body&gt;</strong>: Contains visible content</li>
+            </ul>
+            
+            <div class="quiz-section">
+                <div class="quiz-question">Which tag contains the visible content of a webpage?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" data-correct="false">&lt;html&gt;</div>
+                    <div class="quiz-option" data-correct="false">&lt;head&gt;</div>
+                    <div class="quiz-option" data-correct="true">&lt;body&gt;</div>
+                    <div class="quiz-option" data-correct="false">&lt;title&gt;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Quiz functionality
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const isCorrect = this.getAttribute('data-correct') === 'true';
+                
+                if (isCorrect) {
+                    this.classList.add('correct');
+                } else {
+                    this.classList.add('incorrect');
+                    
+                    // Show correct answer
+                    document.querySelectorAll('.quiz-option[data-correct="true"]').forEach(correctOption => {
+                        correctOption.classList.add('correct');
+                    });
+                }
+                
+                // Disable other options
+                document.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.style.pointerEvents = 'none';
+                });
+            });
+        });
+
+        // Lesson navigation
+        let currentLesson = 1;
+        const totalLessons = 8;
+        
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const lessonCounter = document.getElementById('lesson-counter');
+        const lessonIndicators = document.querySelectorAll('.lesson-indicator');
+        
+        function updateLessonNavigation() {
+            prevBtn.disabled = currentLesson === 1;
+            nextBtn.textContent = currentLesson === totalLessons ? 'Finish Course' : 'Next Lesson';
+            lessonCounter.textContent = `Lesson ${currentLesson} of ${totalLessons}`;
+            
+            // Update indicators
+            lessonIndicators.forEach((indicator, index) => {
+                if (index + 1 < currentLesson) {
+                    indicator.classList.remove('active');
+                    indicator.classList.add('completed');
+                } else if (index + 1 === currentLesson) {
+                    indicator.classList.add('active');
+                    indicator.classList.remove('completed');
+                } else {
+                    indicator.classList.remove('active');
+                    indicator.classList.remove('completed');
+                }
+            });
+            
+            // Update connectors
+            document.querySelectorAll('.lesson-connector').forEach((connector, index) => {
+                if (index < currentLesson - 1) {
+                    connector.classList.add('active');
+                } else {
+                    connector.classList.remove('active');
+                }
+            });
+        }
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentLesson > 1) {
+                currentLesson--;
+                updateLessonNavigation();
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentLesson < totalLessons) {
+                currentLesson++;
+                updateLessonNavigation();
+            } else {
+                alert('Congratulations! You have completed the HTML Basics course!');
+            }
+        });
+        
+        // Initialize navigation
+        updateLessonNavigation();
+    </script>
+</body>
+</html>
